@@ -1,20 +1,22 @@
 ---
 - name: Baseline setup
-   hosts: servers
-   become: true
-   tasks:
-     -  name: Install baseline packages
-        ansible.builtin.dnf:
-          name:
-            - vim
-            - git
-            - htop
-          state: present
-     - name: Create admin user
-       ansible.builtin.user:
-         name: deploy
-         groups: wheel
-         append: true
-     - name: Confirm it worked
-       ansible.builtin.debug:
-         msg: "Ansible configured {{ ansible_hostname }} successfully"
+  hosts: servers
+  become: true
+  tasks:
+    - name: Install baseline packages
+      ansible.builtin.dnf:
+        name:
+          - vim
+          - git
+          - htop
+        state: present
+
+    - name: Create admin user
+      ansible.builtin.user:
+        name: deploy
+        groups: wheel
+        append: true
+
+    - name: Confirm it worked
+      ansible.builtin.debug:
+        msg: "Ansible configured {{ ansible_hostname }} successfully"
