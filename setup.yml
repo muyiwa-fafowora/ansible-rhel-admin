@@ -1,5 +1,5 @@
 ---
--  name: Baseline setup
+- name: Baseline setup
    hosts: servers
    become: true
    tasks:
@@ -12,9 +12,9 @@
           state: present
      - name: Create admin user
        ansible.builtin.user:
-         name: muyiwa
+         name: deploy
          groups: wheel
          append: true
      - name: Confirm it worked
        ansible.builtin.debug:
-         msg: "Ansible configured {{ ansible_hostname}} successfully"
+         msg: "Ansible configured {{ ansible_hostname }} successfully"
